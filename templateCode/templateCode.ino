@@ -78,7 +78,7 @@ int LDR[20];
 int rawPResistorData[20];  
 int totalPhotoResistors = sizeof(LDR_Pin) / sizeof(LDR_Pin[0]);  
 int numLEDs = sizeof(led_Pins) / sizeof(led_Pins[0]); 
-int MxRead, MxIndex, CriteriaForMax;
+int MxRead, CriteriaForMax;
 int leftHighestPR, highestPResistor, rightHighestPR;
 float AveRead, WeightedAve;   
 
@@ -271,7 +271,6 @@ void CalcError() {
   for (int i = 0; i < totalPhotoResistors; i++) { // This loop goes through each photoresistor and stores the photoresistor with the highest value to the variable 'highestPResistor'
     if (MxRead < LDR[i]) {
       MxRead = LDR[i];
-      MxIndex = -1 * (i - 3);
       highestPResistor = (float)i;
     }
     AveRead = AveRead + (float)LDR[i] / (float)totalPhotoResistors;
