@@ -11,9 +11,9 @@
 // ************************************************************************************************* //
 // Change Robot Settings here
 
-#define PRINTALLDATA        1  // Turn to 1  to prints ALL the data when changed to 1, Could be useful for debugging =)
+#define PRINTALLDATA        0  // Turn to 1  to prints ALL the data when changed to 1, Could be useful for debugging =)
                                 // !! Turn to 0 when running robot untethered
-#define NOMINALSPEED        155 // This is the base speed for both motors, can also be increased by using potentiometers
+#define NOMINALSPEED        55 // This is the base speed for both motors, can also be increased by using potentiometers
 
 // ************************************************************************************************* //
 
@@ -171,6 +171,7 @@ void get_potentiometer_data(int* Sp_out, float* kP_out, float* kI_out, float* kD
   *kI_out = read_potentiometer(I_pin, 0, 4095, 0, 100);
   *kD_out = read_potentiometer(D_pin, 0, 4095, 0, 100);
 
+  *Sp_out = (float)*Sp_out * 2.0;
   *kP_out = (float)*kP_out * 3.0;
   *kI_out = (float)*kI_out * 0.001;
   *kD_out = (float)*kD_out * 0.01;
