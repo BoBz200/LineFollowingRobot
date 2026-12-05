@@ -1,4 +1,9 @@
 /* ************************************************************************************************* */
+// FALL 26 ECE 5 Team #44: Error 404: Line Not Found
+// Austin Braun, Nathan Nguyen, Tien Nguyen, Terrance Wong
+// This code is the brain of our line following robot for lab 4 of our UCSD ECE 5 class
+// This is a modified version of UCSD ECE 5 Lab 4 Code credited under
+/* ************************************************************************************************* */
 // UCSD ECE 5 Lab 4 Code: Line Following Robot with PID 
 // V 4.0
 // Last Modified 5/14/2025 by MingWei Yeoh, Korey Huynh, and Karcher Morris
@@ -70,7 +75,7 @@ void loop() {
   int data[num_photoresistors] = {};
   get_photoresistor_data(data); // Read photoresistors 
 
-  int error = calculate_error(data);          // Calculates error
+  float error = calculate_error(data);          // Calculates error
 
   int turn = get_pid_turn(error, kP, kI, kD);           // PID Control and Output to motors to turn
 
@@ -204,7 +209,7 @@ float calculate_error(int light_data[num_photoresistors]) {
     average_value += (float)light_data[i] / (float)num_photoresistors;
   }
 
-  int max_criteria = 1.5;
+  float max_criteria = 1.5;
   int left_highest_index = -1, right_highest_index = -1;
   if (highest_value > max_criteria * average_value) { // Make sure that the highest_value_index is actually "seeing" a line. What happens if there is no line and we take the photoresistor that happens to have the highest value?
 
@@ -226,7 +231,7 @@ float calculate_error(int light_data[num_photoresistors]) {
 
     float weighted_average = ((float)numerator) / denominator;
 
-    float error = (weighted_average - num_photoresistors/2.0);
+    float error = (weighted_average - (num_photoresistors - 1) / 2.0);
     return error;
   }
   return lasterror;
@@ -253,7 +258,7 @@ int get_pid_turn(float error, float kP, float kI, float kD) {
 } // end get_pid_turn()
 
 void calculate_motor_values(int turn, int speed, int* motor_speeds_out) {
-  int M1P = 0, M2P = 0; // NOTE: change at some point
+  int M1P = 0, M2P = 0;
   if (turn < 0) {
     M1P = -turn;
     M2P = turn;
